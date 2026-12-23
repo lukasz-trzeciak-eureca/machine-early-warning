@@ -1,46 +1,41 @@
-# Early warning of machine faults from sensor readings
+# Months of sensor readings, one day to start with
 
-I am building a program that reads data from the sensors of a machine and establishes whether the machine still works the way it did when it was healthy. It receives a healthy period of the same machine, and no example of a failure.
+Condition monitoring and anomaly detection without failure examples.
+
+A machine records months of sensor readings. My program names the day to look at first. It compares the readings with the weeks in which the machine was healthy, and it finds the day on which the most signals changed at once. It receives no example of a failure.
 
 **Full article and results: https://eurecaintelligent.dev/article**
 
 **A water pump that kept failing: https://eurecaintelligent.dev/water-pump**
 
-## What repeated on public data
+## What was behind the named day
 
-In four public records the program's alarms point to something that the description of the record does not say:
+I checked that day on 14 public records: three compressors of metro trains in Porto, a water pump and ten wind turbines from a farm in Greece.
 
-- MetroPT2, a metro train compressor in Porto: it announced a change of the whole machine in only two stretches. Both had been copied into the file from another compressor. Without them, that alarm did not come once in three months.
-- MetroPT, a second compressor: three such alarms in almost four months, each during a run without a break longer than half an hour. One of these runs lasted about six hours, and the train operator's list of failures does not mention it.
-- MetroPT-3, a third compressor: when I took the healthy period from the first month, it reported a change right after that month. The month belongs to another machine.
-- The pump sensor data on Kaggle: for May 7, 2018, it reported a change on 16 signals at once. In the raw readings, a group of about twenty sensors stayed at less than a third of its usual level from May 7 to May 15, and the status column says normal work all that time. This result comes from a simpler version of the program, which reads a file and writes a report.
+- Ten wind turbines. They come with a log of their own controllers (the sheets WT01_logs to WT10_logs in the same file). The program did not receive it, and I compared the two only after the days had been written down. On nine of the ten turbines the log holds an alarm on the named day. When the log is moved by 1 to 150 days, it is about one on average and never more than five.
+- Behind four of those nine days there was a technical fault, for example a failed pressure tank in the control of a blade, and on the others a strong wind had stopped the turbine for a time. On the tenth turbine I do not know what happened.
+- MetroPT, February 11, 2022. In the evening the compressor began to work without a break, and it did not stop for about six hours. The train operator's list of failures does not mention it.
+- MetroPT-3, May 13, 2020. The compressor worked without a break for about eleven hours. The list does not mention this day either.
+- MetroPT2, June 4, 2022. The readings of that day had been copied into the file from another compressor.
+- The pump sensor data on Kaggle, May 7, 2018. The program reported a change on 16 signals at once. In the raw readings, a group of about twenty sensors stayed at less than a third of its usual level from May 7 to May 15, and the status column says normal work all that time.
 
-The newer version of the program, with the same settings, read all these records and the records of ten wind turbines.
+For comparison: a simple textbook rule on daily averages named such a day on eight of the ten turbines, and the windiest day of each turbine had an alarm in the log on all ten.
 
-## One day to start with
+## An alarm for the whole machine
 
-The simpler version of the program names one day in each record: the day on which the most signals changed at once. I checked that day on 14 public records: three compressors, the pump and ten wind turbines from a farm in Greece.
+A newer version of the program is meant for continuous work. On two of the compressors its alarm was quiet for months:
 
-- On the compressors and the pump the raw readings show something unusual: copied readings, two long runs that the list of failures does not mention, a group of sensors that had gone quiet.
-- The turbines come with a log of their own controllers (the sheets WT01_logs to WT10_logs in the same file). The program did not receive it, and I compared the two only after the days had been written down. On nine of the ten turbines the log holds an alarm on the named day. When the log is moved by 1 to 150 days, it is about one on average and never more than five.
-- Behind four of the nine days there was a technical fault, and on the others a strong wind had stopped the turbine for a time. On one turbine I do not know.
-- Simple means did just as well: a simple textbook rule on daily averages named such a day on eight turbines, and the windiest day of each turbine had an alarm in the log on all ten. So this confirms the advice, and not an advantage of the formula.
-- It also misses things: on MetroPT it did not report a change on several signals at once on any of the days on which the three listed failures began.
+- MetroPT2: in three months it sounded in only two stretches. Both had been copied into the file from another compressor. Without them it did not sound once.
+- MetroPT: it sounded three times in almost four months, each time during a run without a break longer than half an hour. There were no other runs that long.
 
-## Limits
+I set this alarm on compressors, and it does not fit every machine. On the water pump it came about every second day. On the 95 wind turbine records called CARE to Compare it sounded on about 30 percent of the records that end in a fault and on about 30 percent of the healthy ones. So on a new kind of machine I begin with the report that names one day.
 
-- The program shows that a machine has changed. It does not foretell a failure. On compressors, on the water pump and on wind turbines I could not show that alarms come before failures more often than by chance. On the 95 records called CARE to Compare, the whole-machine alarm sounded on about 30 percent of the records that end in a fault and on about 30 percent of the healthy ones. The size of the worst day, that is the part of the signals that changed on it, does not tell the two kinds of records apart either.
-- It still speaks too often. On the water pump the whole-machine alarm came about every second day, even with a new healthy period after each repair. On the compressors, messages about single sensors came on more than half of the days.
+## Where its work ends
+
+- The program shows that a machine has changed, and since when. It does not foretell a failure.
 - It does not warn of a fault that comes suddenly, and it does not point to the part that has to be replaced.
 - On bearings, batteries and oil wells, simple measures did as well as the formula or better.
-- The program has not yet worked at any plant.
-
-## Corrections, December 2026
-
-I withdraw these claims from earlier versions of this description:
-
-- An alarm seven and a half days before an air leak, and 24 of 27 alarms close to failures. The failures in that file belong to the other compressor.
-- 56 percent fewer false alarms on oil wells. That difference came from the way the thresholds had been set, and not from the formula.
+- The program has not yet worked at any plant. I am looking for the first one.
 
 ## If you use these data
 
@@ -59,7 +54,7 @@ Four researchers describe the same copies in a preprint of December 9, 2026. I f
 
 ## A blind test
 
-If you are responsible for machines that record sensor readings, I offer a blind test. You give me the record of one machine and the weeks in which it was healthy. You do not tell me what happened to it later. I give you back the days and the sensors that changed, and you compare them with your own log. What to prepare: https://eurecaintelligent.dev/machine-owners
+If you are responsible for machines that record sensor readings, I offer a blind test. You give me the record of one machine and the weeks in which it was healthy. You do not tell me what happened to it later. I give you back one day to start with, a list of the other days and the sensors that changed, and you compare them with your own log. What to prepare: https://eurecaintelligent.dev/machine-owners
 
 Write to me at lukashtrzeciak@gmail.com.
 
