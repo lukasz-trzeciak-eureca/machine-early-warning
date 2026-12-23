@@ -10,16 +10,19 @@ A machine records months of sensor readings. My program names the day to look at
 
 ## What was behind the named day
 
-I checked that day on 14 public records: three compressors of metro trains in Porto, a water pump and ten wind turbines from a farm in Greece.
+I checked that day on public records of heating substations, wind turbines, metro train compressors and a water pump.
 
-- Ten wind turbines. They come with a log of their own controllers (the sheets WT01_logs to WT10_logs in the same file). The program did not receive it, and I compared the two only after the days had been written down. On nine of the ten turbines the log holds an alarm on the named day. When the log is moved by 1 to 150 days, it is about one on average and never more than five.
+- 34 heating substations of the German company enercity (https://zenodo.org/records/19496480), each compared with the others. The data come with a list of the faults that customers reported. The program did not receive it, and I opened it only after the days had been written down. On ten of the 34 a customer reported a fault between one day before and seven days after the named day. When the list is moved by other numbers of days, it is about two on average and never more than five. Six of the ten reports came only after the named day.
+- One of these substations day by day: on January 8 the flow was 2,156 litres per hour, on January 9, the named day, it fell to 808. On January 13 the customer reported that there was no heat. A blocked pump was replaced. (The authors have shifted the dates of this record by a number of years that they do not disclose.)
+- 21 wind turbines of a farm in Scotland (https://zenodo.org/records/20204946). On 13 of them the turbine stood still for at least an hour in total on the named day; by chance it would be about two.
+- Ten wind turbines of a farm in Greece. They come with a log of their own controllers (the sheets WT01_logs to WT10_logs in the same file). The program did not receive it, and I compared the two only after the days had been written down. On nine of the ten turbines the log holds an alarm on the named day. When the log is moved by 1 to 150 days, it is about one on average and never more than five.
 - Behind four of those nine days there was a technical fault, for example a failed pressure tank in the control of a blade, and on the others a strong wind had stopped the turbine for a time. On the tenth turbine I do not know what happened.
 - MetroPT, February 11, 2022. In the evening the compressor began to work without a break, and it did not stop for about six hours. The train operator's list of failures does not mention it.
 - MetroPT-3, May 13, 2020. The compressor worked without a break for about eleven hours. The list does not mention this day either.
 - MetroPT2, June 4, 2022. The readings of that day had been copied into the file from another compressor.
 - The pump sensor data on Kaggle, May 7, 2018. The program reported a change on 16 signals at once. In the raw readings, a group of about twenty sensors stayed at less than a third of its usual level from May 7 to May 15, and the status column says normal work all that time.
 
-For comparison: a simple textbook rule on daily averages named such a day on eight of the ten turbines, and the windiest day of each turbine had an alarm in the log on all ten.
+For comparison: a simple textbook rule on daily averages named such a day on eight of the ten Greek turbines, on 18 of the 21 Scottish ones, and on five or nine of the 34 substations, depending on how the rule is written. The windiest day of each Greek turbine had an alarm in the log on all ten.
 
 ## An alarm for the whole machine
 
