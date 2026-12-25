@@ -1,12 +1,40 @@
-# Months of sensor readings, one day to start with
+# Early warning for machines, from the sensors they already have
 
 Condition monitoring and anomaly detection without failure examples.
 
-A machine records months of sensor readings. My program names the day to look at first. It compares the readings with the weeks in which the machine was healthy, and it finds the day on which the most signals changed at once. It receives no example of a failure.
+An ordinary alarm sounds when a reading crosses a limit. If the limit is set wide, the alarm comes when something has already happened. If it is set tight, it sounds so often that people stop listening. Early warning asks a different question: does the machine still work the way it did when it was healthy? The time between that change and a failure is the time to act.
+
+I have a formula and a program that ask this question. The program reads what the sensors of a machine record, and it tells the owner which machine no longer works the way it did when it was healthy, since which day, and which sensors show it.
+
+**They have already given concrete results on sixteen open data sets, although nobody who knows those machines told me when they were healthy. Each time I took weeks near a beginning.**
+
+- **4 days before the customer called.** A heating substation passed on less than half of its usual heat from January 9. The program named that day. The customer reported it on January 13, and a blocked pump was replaced.
+- **13 of 35.** Reading one day after another, the program wrote between one and seven days before 13 of the 35 faults that customers reported at the heating substations of one manufacturer; by chance it would have been about five. At those of another it wrote mostly on the day of the report itself.
+- **501 days with the wrong meter.** The system of a heating company stored 1,598 megawatt-hours for a building whose own meter had counted 7,385. The program names the day on which it began.
+- **37 megawatt-hours that were never produced.** The power column of a wind turbine that stood still adds up to that much.
+- **2 of 2.** The two failures in the public record of the MetroPT2 compressor are readings copied into the file from another compressor.
+- **0 settings to choose.** The same program went unchanged through compressors, a water pump, wind turbines and heating substations.
+
+A program does all this, so it can watch any number of machines at the same time: for more machines it is enough to run more copies. Ten million readings from one winter of 35 buildings take it less than a minute and a half on one laptop. Under "If you use these data" you will find the files and the days with which you can check the results yourself.
 
 **Full article and results: https://eurecaintelligent.dev/article**
 
+**For machine owners: https://eurecaintelligent.dev/machine-owners**
+
+**For heating companies: https://eurecaintelligent.dev/heating-companies (in German: https://eurecaintelligent.dev/fernwaerme)**
+
 **A water pump that kept failing: https://eurecaintelligent.dev/water-pump**
+
+## First there was a formula
+
+I derived it myself, and the use for it I found later. It compares the readings of a sensor with a time when the machine was healthy, and it returns one number: how far they have moved away from that time.
+
+- As long as things are as usual, that number stays low.
+- A single wrong reading hardly moves it. A change that lasts does.
+- Pressure, temperature and electric current are all measured on the same scale, so it is possible to count how many sensors have moved away at the same time.
+- It needs no examples of failures. A time in which the machine worked well is enough.
+
+This is exactly what early warning needs. That is why I turned to machines, and around the formula I built a program.
 
 ## What was behind the named day
 
@@ -25,21 +53,25 @@ I checked that day on public records of heating substations, wind turbines, metr
 
 For comparison: a simple textbook rule on daily averages named such a day on eight of the ten Greek turbines, on 18 of the 21 Scottish ones, and in eight or twelve of the 50 winters of the heating substations, depending on how the rule is written, where the program did it in 21. With two healthy weeks instead of four it was nine of 57 for the rule and 17 for the program, and with the healthy weeks taken a month later 13 of 39 for the rule and 15 for the program. The windiest day of each Greek turbine had an alarm in the log on all ten.
 
-## An alarm for the whole machine
+## One page every morning
 
-A newer version of the program is meant for continuous work. On two of the compressors its alarm was quiet for months:
+The version for daily work reads new files as they come and writes one page a day: which machine has moved away from its normal range, which sensors show it, what each of them showed and what it should have shown. Nothing is set for a machine; the owner names only the healthy weeks. The same program, without changing a single number, went through the compressors, the pump, the wind turbines and the heating substations, and it wrote on average about once in two and a half months about each of them.
 
-- MetroPT2: in three months it sounded in only two stretches. Both had been copied into the file from another compressor. Without them it did not sound once.
-- MetroPT: it sounded three times in almost four months, each time during a run without a break longer than half an hour. There were no other runs that long.
+What was behind its messages:
 
-I set this alarm on compressors, and it does not fit every machine. On the water pump it came about every second day. On the 95 wind turbine records called CARE to Compare it sounded on about 30 percent of the records that end in a fault and on about 30 percent of the healthy ones. So on a new kind of machine I begin with the report that names one day.
+- Heating substations, 97 winters. They came from two manufacturers. At one of them the program wrote between one and seven days before 13 of the 35 faults that customers reported; by chance it would have been about five. At the other it wrote mostly on the day of the report itself.
+- Wind turbines. In Scotland almost nine in ten of the messages came on a day when the turbine stood still for at least an hour, and in Greece about seven in ten on a day when the turbine's own controller gave an alarm; by chance it would have been about one in ten and one in seven. There the program shows what has happened, and it gives no warning before it.
+- The three compressors, about nine months of watching taken together: one message, on the day on which a pipe ruptured (MetroPT, February 28, 2022).
+- The water pump: about once in two to three weeks. I know too few of its failures to say how often these messages are right.
+
+The program received the readings one day after another, so it never knew what came next.
 
 ## Where its work ends
 
 - The program shows that a machine has changed, and since when. It does not foretell a failure.
 - It does not warn of a fault that comes suddenly, and it does not point to the part that has to be replaced.
 - On bearings, batteries and oil wells, simple measures did as well as the formula or better.
-- The program has not yet worked at any plant. I am looking for the first one.
+- The program has not yet worked at any plant. For daily work I tested it by giving it archived readings one day after another.
 
 ## If you use these data
 
@@ -57,15 +89,26 @@ A quick check of MetroPT2 needs only that file. The time and the GPS columns wer
 
 Four researchers describe the same copies in a preprint of December 9, 2026. I found it after my own comparison: https://www.preprints.org/manuscript/202612.0957 They take February 2020 as the original and July 2022 as the copy; the weather points the other way.
 
-## A blind test
+## The healthy weeks, and what I do not have yet
 
-If you are responsible for machines that record sensor readings, I offer a blind test. You give me the record of one machine and the weeks in which it was healthy. You do not tell me what happened to it later. I give you back one day to start with, a list of the other days and, for each sensor that changed, what it usually showed and how far it went. You compare them with your own log. What to prepare: https://eurecaintelligent.dev/machine-owners
+In the public records nobody explains which weeks were healthy, and why. So in all of them I took weeks near a beginning: of the record, of the heating season, or of the time after a repair. I do not have a single result yet in which somebody who knows the machine pointed to its healthy weeks and explained them.
+
+## Choose a record and check me
+
+Choose any record, a public one or one of your own machines, and tell me only which weeks were healthy. You do not tell me what happened to the machine later. I give you back one day to start with, a list of the other days and, for each sensor that changed, what it usually showed and how far it went. You compare them with your own log. What to prepare: https://eurecaintelligent.dev/machine-owners
 
 Write to me at lukashtrzeciak@gmail.com.
 
+## What is ready to be taken over
+
+- The formula, with patent applications filed with the United States Patent and Trademark Office.
+- The program: it takes the files a company already has, in Excel, CSV or ZIP, and writes one page for every day, in English, German and Polish.
+- Two reports, each with a finished example: about a single machine (https://eurecaintelligent.dev/sample-report.pdf) and about many heating substations (https://eurecaintelligent.dev/sample-report-heating.pdf).
+- All the measurements on public data, the weak ones too, so that each can be repeated.
+
 ## About this repository
 
-There is no code here. I do not describe how the formula is built, because the method is the subject of patent applications filed with the United States Patent and Trademark Office.
+There is no code here, and I do not send the program to anyone: one copy would be enough, and all my work would be out for free. The program can work on a closed server, where the readings come in and the results go out, until somebody decides to take it over. Today one thing is possible: a test on the readings of your machines. I do not describe how the formula is built, because the method is the subject of patent applications filed with the United States Patent and Trademark Office.
 
 All rights to the formula and the program belong to me alone; there is no company and there are no partners.
 
