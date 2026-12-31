@@ -1,5 +1,9 @@
 # Early warning for machines, from the sensors they already have
 
+An inexpensive filter for smaller firms and a second pair of eyes for large ones: without an AI it says which machine no longer works as before, and since when.
+
+What you give and what you get is on the page with my services: https://eurecaintelligent.dev/possibilities
+
 Condition monitoring and anomaly detection without failure examples.
 
 An ordinary alarm sounds when a reading crosses a limit. By then it may be too late. Early warning asks a different question: does this machine still work the way it did before? A machine can stay within all its limits and already work differently. The time between that change and a failure is the time to act.
