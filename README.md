@@ -14,8 +14,7 @@ Early fault detection begins with this question. I have a formula and a program 
 - A change that grows evenly for a week: I put in 11,072, and the program found 11,072 while they were still growing.
 - One senseless reading among ordinary ones: I put in 6,417, and 6,400 of them caused no alarm.
 - A sensor that stopped: I stopped one in 392 machine records, and the program named it in 392. A machine record is one machine in one record, for example one building in one winter.
-- The same readings in other units: the same answer in 538 of 538 machine records.
-- The same readings arriving in portions, as they do in daily work: the same answer in 538 of 538, and no messages taken back.
+- The same answer in daily work as on the whole record. I checked this on 538 machine records: I gave the program the readings piece by piece, as they come in daily work, and it wrote the same messages as from the whole record.
 
 | Kind of equipment | Machine records | Lasting changes found | One senseless reading caused no alarm | Stopped sensor named | Sensors |
 |---|---|---|---|---|---|
@@ -28,11 +27,11 @@ Early fault detection begins with this question. I have a formula and a program 
 | Oil wells | 14 | 166 of 166 | 110 of 110 | 14 of 14 | 110 |
 | All | 538 | 11,908 of 11,908 | 6,400 of 6,417 | 392 of 392 | 6,428 |
 
-How the trials were made. I worked on copies of the readings and changed one sensor at a time: for a few days it showed clearly more than usual, and in a separate trial clearly less. Then I did the same with the next sensor. After that I put one completely senseless value among ordinary readings, and the program was supposed to stay silent. On every machine that was still sending readings and had a suitable sensor, I let one such sensor repeat the same number for days, and I looked whether the page names it. I converted every quantity into another unit. And I gave the program the same record in portions. Sensors and machines on which such a change could not be put in or could not be told apart were left out.
+How the trials were made. I worked on copies of the readings and changed one sensor at a time: for a few days it showed clearly more than usual, and in a separate trial clearly less. Then I did the same with the next sensor. After that I put one completely senseless value among ordinary readings, and the program was supposed to stay silent. On every machine that was still sending readings and had a suitable sensor, I let one such sensor repeat the same number for days, and I looked whether the page names it. And I gave the program the same record in portions. Sensors and machines on which such a change could not be put in or could not be told apart were left out.
 
 A fault can also creep in slowly. So I repeated the first trials with a change that starts from nothing and grows evenly for a week. On every kind of equipment, every one of these changes was noticed before it stopped growing. Then I repeated the first trials with a sudden change of half the size, and on every kind of equipment the program noticed more than 95 of every 100. Fewer sensors took part in the trials with a growing change; on batteries most of them were left out.
 
-One line of these results is one kind of equipment, a machine record is one machine in one record, and a sensor is one column of readings. From the file of the wind farm in Greece I first took out the four columns that come from the turbines' own alarm log, so that the program could not see the alarms. The same building counts again for another winter or for other learning weeks: the 349 records of heating substations come from 87 buildings. Some records are shorter than weeks of work: those of the batteries, of the oil wells and most of the bearing experiments. I stretched their time. In the program itself nothing was set for any of them except the dates of the learning weeks.
+One line of these results is one kind of equipment, a machine record is one machine in one record, and a sensor is one column of readings. From the file of the wind farm in Greece I first took out the four columns that come from the turbines' own alarm log, so that the program could not see the alarms. The same building counts again for another winter or for other learning weeks: the 349 records of heating substations come from 87 buildings. Some records are shorter than weeks of work: those of the batteries, of the oil wells and most of the bearing experiments. I adapted them for these trials. In the program itself nothing was set for any of them except the dates of the learning weeks.
 
 **The article with all the results: https://eurecaintelligent.dev/article**
 
@@ -56,7 +55,7 @@ These changes I put in myself. Real faults are harder, and some public data sets
 
 **Electricity that never was.** In the public file of a wind turbine in Greece the power column shows about two megawatts for almost eighteen hours in which the turbine stood in an emergency stop: about 37 megawatt-hours that it never produced. It is the day that the report puts first for this turbine.
 
-**One message in two months.** About a metro compressor in Porto the program wrote only once after the learning weeks, on June 4. On the operator's list it is a failure. The program did not say why. About eight hours of June 4 stand in the files of both metro compressors, so the program, which wrote about that day and no other, was right in the most literal way: it was not the same machine. A second stretch of this kind, in July, moved some of the same sensors, but the program did not write about it. With both stretches taken out, it wrote nothing at all.
+**One message in two months.** About a metro compressor in Porto the program wrote only once after the learning weeks, on June 4. On the operator's list it is a failure. The program did not say why. About eight hours of June 4 stand in the files of both metro compressors, so the program, which wrote about that day and no other, was right in the most literal way: it was not the same machine. A second stretch of this kind, in July, the program missed. With both stretches taken out, it wrote nothing at all.
 
 **A pump that kept failing.** After the learning weeks the pump failed five times, and all five days are among the first seven in the report. The report also led me to more than eight days in May on which about twenty sensors had gone quiet, although the file calls them normal work.
 
